@@ -1,0 +1,16 @@
+name: Submit an agent-packaged bundle
+description: Your AI agent followed SUBMIT.md and produced one <case-id>.md file.
+title: "[case] "
+labels: ["counterexample"]
+body:
+  - type: textarea
+    id: bundle
+    attributes:
+      label: The bundle
+      description: >-
+        Paste the whole file your agent produced, unedited. No bundle yet? Have
+        your agent read
+        [SUBMIT.md](https://raw.githubusercontent.com/suvrit/count-ex-machina/main/SUBMIT.md)
+        first.
+    validations:
+      required: true

@@ -9,7 +9,9 @@ unpacks it into `counterexamples/<case-id>/`, which is where the admission
 checks apply.
 
 If you have not cloned the repository, you do not need to: paste the bundle
-into an issue instead, using the *Submit a counterexample* template.
+into an issue instead, using the
+[*Submit an agent-packaged bundle*](https://github.com/suvrit/count-ex-machina/issues/new?template=bundle.yml)
+template.
 
 [`admitted/`](admitted/) keeps the bundles that were unpacked and admitted, as
 the record of what was submitted; the case directory under `counterexamples/`

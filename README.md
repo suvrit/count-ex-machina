@@ -53,8 +53,14 @@ and follow it exactly to package the counterexample I have.
 ```
 
 It reads [SUBMIT.md](SUBMIT.md) — the admission bar, the file format, the
-checks to run — and hands you back **one markdown file**. Open an issue and
-paste it in, or a pull request adding `submissions/<case-id>.md`. Done.
+checks to run — and hands you back **one markdown file**.
+[Open an issue](https://github.com/suvrit/count-ex-machina/issues/new?template=bundle.yml)
+and paste it in, or a pull request adding `submissions/<case-id>.md`. Done.
+
+If the agent says it cannot open the link — some chat assistants only follow
+links that appear on a page they have already opened — save
+[the raw SUBMIT.md](https://raw.githubusercontent.com/suvrit/count-ex-machina/main/SUBMIT.md)
+and attach it, or paste its text, in place of the URL.
 
 What that file has to clear, and what your agent is told not to fudge:
 
@@ -121,7 +127,7 @@ count-ex-machina/
 │     └─ artifacts/          certificate.json, written by verify.py
 ├─ tex/                      the paper
 │  ├─ main.tex               preamble, front matter, the \input's
-│  ├─ cases.tex              the body's case list: headings and \input's, by hand
+│  ├─ cases.tex              the body: one \input per case, by hand
 │  ├─ 01-literature.tex      AI-assisted counterexamples in the literature
 │  ├─ 02-admission.tex       the authoritative admission rule
 │  ├─ references.bib
@@ -307,7 +313,7 @@ way, and the mechanical discipline is:
 7. **Regenerate, verify, build**:
 
    ```sh
-   make regen   # validates the metadata, regenerates the case list, registry, this table
+   make regen   # validates the metadata, regenerates the case metadata, registry, this table
    make check   # metadata valid + every certificate recomputes; what CI runs
    make paper
    ```

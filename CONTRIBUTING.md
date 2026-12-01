@@ -52,7 +52,9 @@ and follow it exactly to package the counterexample I have.
 
 [SUBMIT.md](SUBMIT.md) is self-contained: the admission bar, the file format,
 the checks to run, and the things it must never invent. The agent emits one
-markdown bundle; send it as an issue, or as a pull request adding
+markdown bundle; send it as
+[an issue](https://github.com/suvrit/count-ex-machina/issues/new?template=bundle.yml),
+or as a pull request adding
 `submissions/<case-id>.md`. You need not clone this repository or install
 anything, and the same admission bar applies to what arrives.
 
@@ -114,7 +116,7 @@ the build errors, and the things it must never invent spelled out.
 5. Regenerate and verify:
 
    ```sh
-   make regen   # validates the metadata, regenerates the case list and registry
+   make regen   # validates the metadata, regenerates the case metadata and registry
    make check   # the pull-request gate: metadata valid + every certificate recomputes
    make paper   # the paper must compile
    ```

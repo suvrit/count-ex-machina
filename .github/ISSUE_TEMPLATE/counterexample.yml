@@ -12,8 +12,9 @@ body:
 
         Working with an AI agent? Point it at
         [SUBMIT.md](https://raw.githubusercontent.com/suvrit/count-ex-machina/main/SUBMIT.md)
-        and paste the bundle it produces into the fields below; it packages
-        everything we need in one file.
+        and paste the bundle it produces into the
+        [bundle template](https://github.com/suvrit/count-ex-machina/issues/new?template=bundle.yml)
+        instead; it packages everything we need in one file.
 
         A witness found by a model and never certified is still welcome here:
         turning numerical evidence into an exact certificate is the part this

@@ -9,6 +9,9 @@ Read https://raw.githubusercontent.com/suvrit/count-ex-machina/main/SUBMIT.md
 and follow it exactly to package the counterexample I have.
 ```
 
+If the agent cannot open that URL, attach this file to the chat, or paste its
+text, instead.
+
 Then send us the one file it produces (see [Sending it](#sending-it)). We take
 it from there.
 
@@ -306,8 +309,11 @@ it was certified, and **every field you left as `TODO`**.
 
 Either is fine:
 
-- **Open an issue** using the *Submit a counterexample* template and paste the
-  file in. Easiest if you have not cloned anything.
+- **[Open an issue](https://github.com/suvrit/count-ex-machina/issues/new?template=bundle.yml)**
+  using the *Submit an agent-packaged bundle* template and paste the whole file
+  in. Easiest if you have not cloned anything. An agent with the GitHub CLI
+  can file it directly, once the user says to:
+  `gh issue create --repo suvrit/count-ex-machina --title "[case] <case-id>" --body-file <case-id>.md`
 - **Open a pull request** adding the file as `submissions/<case-id>.md`. Nothing
   under `submissions/` is built or verified by CI, so a PR there cannot break
   the archive.
