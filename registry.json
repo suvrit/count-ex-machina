@@ -522,13 +522,58 @@
     }
   },
   {
+    "uid": "5E67YJNZ",
+    "result_id": "csordas-mellin-nonreal-zeros",
+    "former_ids": [],
+    "case": "csordas-mellin-nonreal-zeros",
+    "title": "Nonreal zeros of the Mellin transform of the Riemann kernel",
+    "status": "refuted",
+    "ledger_no": 13,
+    "appendix": false,
+    "brief": false,
+    "ledger_label": null,
+    "withheld_reason": null,
+    "class": "external formal problem",
+    "certificate_level": "computer-assisted",
+    "certificate_tex": "Rigorous intervals: Rouch\\'e on a radius-$10^{-6}$ nonreal disk; independently, positive logarithmic curvature of $M/\\Gamma$ at $-17/2$.",
+    "theorem_label": "thm:csordas-mellin-nonreal-zeros",
+    "provenance": {
+      "source_tex": "G.~Csordas \\citeyearpar{Csordas1998Convexity}, Problem~4 on p.~49, following (4.8)",
+      "url": "https://web.math.pmf.unizg.hr/glasnik/33.1/33105.pdf#page=13",
+      "retrieved": "2026-12-01",
+      "fidelity": "verbatim",
+      "statement_tex": "Does $M(z)$ have only real negative zeros?"
+    },
+    "credits": {
+      "posed_by": "George Csordas \\citeyearpar{Csordas1998Convexity}",
+      "found_by": [
+        {
+          "model": "Astra 6.2",
+          "date": "2026-12"
+        }
+      ],
+      "formalized_by": "Astra 6.2",
+      "audited_by": "Claude Opus 5.5",
+      "contributed_by": "Suvrit Sra"
+    },
+    "verify": {
+      "python": "verify.py",
+      "sage": [
+        "verify_csordas_mellin.sage"
+      ],
+      "requires": [
+        "mpmath"
+      ]
+    }
+  },
+  {
     "uid": "64HWFW4K",
     "result_id": "courtade-volume-conjecture",
     "former_ids": [],
     "case": "courtade-volume-conjecture",
     "title": "Courtade's volume conjecture for Minkowski sums is false",
     "status": "refuted",
-    "ledger_no": 13,
+    "ledger_no": 14,
     "appendix": true,
     "brief": false,
     "ledger_label": "Section IV closing question",
@@ -571,7 +616,7 @@
     "case": "dpp-feasible-step",
     "title": "Feasible Picard steps for DPP likelihood",
     "status": "refuted",
-    "ledger_no": 14,
+    "ledger_no": 15,
     "appendix": true,
     "brief": false,
     "ledger_label": "the unnumbered claim in §2",
@@ -612,7 +657,7 @@
     "case": "lorentzian-jensen",
     "title": "Log-volume midpoint gap and its Lorentzian generalization",
     "status": "refuted",
-    "ledger_no": 15,
+    "ledger_no": 16,
     "appendix": true,
     "brief": false,
     "ledger_label": "the geometric specialization, as posed",
@@ -652,7 +697,7 @@
     "case": "lorentzian-jensen",
     "title": "Log-volume midpoint gap and its Lorentzian generalization",
     "status": "refuted",
-    "ledger_no": 16,
+    "ledger_no": 17,
     "appendix": true,
     "brief": false,
     "ledger_label": "the proposed master theorem, as posed",
@@ -692,7 +737,7 @@
     "case": "sdd-nystrom-diminishing-returns",
     "title": "Strict diagonal dominance does not ensure diminishing Nyström error reductions",
     "status": "refuted",
-    "ledger_no": 17,
+    "ledger_no": 18,
     "appendix": true,
     "brief": false,
     "ledger_label": "Problem 4.6(b)",
@@ -733,7 +778,7 @@
     "case": "osi-sketch-and-solve",
     "title": "An oblivious subspace injection need not give relative-error sketch-and-solve",
     "status": "refuted",
-    "ledger_no": 18,
+    "ledger_no": 19,
     "appendix": true,
     "brief": true,
     "ledger_label": "Problem 5.1",
@@ -774,7 +819,7 @@
     "case": "hamiltonian-nepv-identity",
     "title": "Failure of the proposed Hamiltonian NEPv Rayleigh identity",
     "status": "refuted",
-    "ledger_no": 19,
+    "ledger_no": 20,
     "appendix": true,
     "brief": true,
     "ledger_label": "the identity after eq. (20) in §6.2",
@@ -815,7 +860,7 @@
     "case": "qrcp-orthonormal-greedy",
     "title": "Exact QRCP can miss the orthonormal-row conditioning bound",
     "status": "refuted",
-    "ledger_no": 20,
+    "ledger_no": 21,
     "appendix": true,
     "brief": true,
     "ledger_label": "Problem 4.3",
@@ -856,7 +901,7 @@
     "case": "hermitian-exponential-determinant",
     "title": "A determinant inequality for sums of Hermitian exponentials",
     "status": "refuted",
-    "ledger_no": 21,
+    "ledger_no": 22,
     "appendix": true,
     "brief": false,
     "ledger_label": "Conjecture 4.6",

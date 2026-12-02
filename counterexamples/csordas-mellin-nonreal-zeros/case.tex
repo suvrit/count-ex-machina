@@ -1,0 +1,195 @@
+\cxtitle{Nonreal zeros of the Mellin transform of the Riemann kernel}
+
+\begin{cxcredits}
+\posedby{George Csordas \citeyearpar{Csordas1998Convexity}}
+\foundby{Astra 6.2}{2026-12}
+\formalizedby{Astra 6.2}
+\auditedby{Claude Opus 5.5}
+\contributedby{Suvrit Sra}
+\end{cxcredits}
+
+\begin{cxcontext}
+In the normalization of \cite[(1.2)]{Csordas1998Convexity}, the kernel is
+\[
+ \Phi(x)=\sum_{m=1}^\infty\pi m^2(2\pi m^2e^{4x}-3)
+                    e^{5x-\pi m^2e^{4x}}.
+\]
+Set $M(z)=\int_0^\infty t^{z-1}\Phi(\sqrt t)\,dt$
+for $\Re z>0$, and elsewhere use its meromorphic continuation. Equivalently,
+$M(z)=2\int_0^\infty x^{2z-1}\Phi(x)\,dx$ in the initial half-plane.
+P\'olya's observation, recalled after Problem 4 in the source, makes negative-real
+Mellin zeros a sufficient condition for real zeros of the Riemann Fourier transform.
+\end{cxcontext}
+
+\begin{cxsource}{csordas-mellin-nonreal-zeros}
+G.~Csordas \citeyearpar{Csordas1998Convexity}, Problem~4 on p.~49, following (4.8)
+\end{cxsource}
+
+\begin{cxstatement}{csordas-mellin-nonreal-zeros}
+Does $M(z)$ have only real negative zeros?
+\end{cxstatement}
+
+\begin{cxsummary}{csordas-mellin-nonreal-zeros}
+Negative answer: the Mellin transform has infinitely many nonreal zeros; one conjugate pair is enclosed explicitly.
+\end{cxsummary}
+
+\begin{cxcertificate}{csordas-mellin-nonreal-zeros}
+Rigorous intervals: Rouch\'e on a radius-$10^{-6}$ nonreal disk; independently, positive logarithmic curvature of $M/\Gamma$ at $-17/2$.
+\end{cxcertificate}
+
+\begin{cxrefutation}
+We answer Problem 4 of \cite{Csordas1998Convexity} in the negative, without making any alteration to its kernel or transform.
+
+\begin{theorem}[\statusfalse: Csordas's Mellin zero question]
+\label{thm:csordas-mellin-nonreal-zeros}
+The meromorphic function $M$ in (4.8) of \cite{Csordas1998Convexity} has exactly one zero, counted with multiplicity, in
+\[
+ |z-c|<10^{-6},\qquad
+ c=-7.994182256992558498108284968
+       +2.937767068567584128327422975\,i .
+\]
+In particular, $M$ has a nonreal conjugate pair of zeros.
+Also, for the entire function $P=M/\Gamma$,
+\[
+ \frac{135}{1000}< (\log|P|)''(-17/2)<\frac{137}{1000}.
+\]
+All decimals in the disk specification denote exact rationals.
+\end{theorem}
+
+\begin{proof}
+We give the analytic bounds used by the executable interval certificate.
+Only the finite arithmetic is delegated to the verifier.
+
+\paragraph{Continuation and theta bounds.}
+Write $\Phi(x)=\sum_{k\ge0}a_kx^{2k}$. Evenness and analyticity in the strip
+$|\Im x|<\pi/8$ follow from Jacobi inversion, as recalled in
+\cite[Theorem 2.1]{Csordas1998Convexity}. Put $h=1/32$. Splitting the original
+integral at $h$ gives the exact continuation
+\begin{equation}
+ M(z)=\sum_{k\ge0}\frac{a_kh^{2(z+k)}}{z+k}
+              +2\int_h^\infty x^{2z-1}\Phi(x)\,dx .
+ \label{eq:csordas-mellin-continuation}
+\end{equation}
+It first holds in the original half-plane and continues meromorphically to the plane, with at most simple poles at the nonpositive integers. The series converges locally uniformly away from these integers. The large-variable integral is entire by rapid decay.
+
+For $|x|\le1/8$ put $A=\pi e^{4x}$. Then $|A|<8$, $\Re A>1$, and $|e^x|<2$. The modulus of the $m$-th summand of $\Phi$ is at most
+$400m^4e^{-m^2}$. Since $\sum_{m\ge1}m^4 2^{-m}=150$, we have
+$|\Phi(x)|<10^5$ on this disk. The omitted series after $m=20$ is bounded by
+\[
+ 800\cdot21^4 e^{-441}<10^{-180};
+\]
+indeed the successive upper bounds have ratio less than $1/2$.
+Cauchy's estimate therefore bounds each omitted theta contribution to $a_k$ by
+$10^{-180}8^{2k}$. The same theta-tail bound applies for real $x\ge0$: for $m\ge21$ the individual positive summand is decreasing there, as is seen by differentiating $e^x b(2b-3)e^{-b}$ with $b=\pi m^2e^{4x}$.
+The verifier computes the coefficients of the first twenty summands by interval power series. In particular, if $E_j=[x^j]e^{-b e^{4x}}$ for $b=\pi m^2$, it uses
+\[
+ E_0=e^{-b},\qquad E_j=-\frac b j\sum_{l=1}^j l\frac{4^l}{l!}E_{j-l}.
+\]
+The odd coefficients of the full theta kernel vanish exactly.
+After retaining $a_0,\ldots,a_{40}$, the remaining density on $0\le x\le h$ satisfies
+\[
+ \left|\Phi(x)-\sum_{k=0}^{40}a_kx^{2k}\right|
+ \le \frac{10^5(8x)^{82}}{1-1/16}.
+\]
+
+\paragraph{Finite quadrature.}
+Partition $[h,2]$ into twenty consecutive panels $[a,b]$ using
+$b=\min\{2,a+\min(a/2,1/8)\}$. On disks of radius $R=\min(a/2,1/8)$ about points of a panel, $\Re x\ge1/64$, $\Re x\le17/8$, $|\Im x|\le1/8$, and $1/64\le |x|<3$.
+For $q=|\pi m^2e^{4x}|$, we have $q\ge3m^2$, and the real part of $\pi m^2e^{4x}$ is at least $q/2$. Consequently each theta summand has modulus at most $10(2q^2+3q)e^{-q/2}$. Using $(2q^2+3q)e^{-q/4}<140$ and summing $e^{-3m^2/4}$ gives $|\Phi(x)|<10^4$ on these disks.
+All powers use the analytic principal logarithm in $\Re x>0$.
+
+For an analytic integrand bounded by $D$ on these disks, Cauchy's derivative estimate and the $N$-node Gauss--Legendre remainder formula bound the error on a real panel by
+\[
+ (b-a)D\,\frac{(N!)^4}{(2N+1)((2N)!)^2}.
+\]
+Here $b-a\le R$; this formula follows by inserting the Cauchy bound $(2N)!D/R^{2N}$ into the standard derivative remainder for Gauss quadrature. For complex integrands a factor two suffices, applying the bound to real and imaginary parts. We take $N=64$ and write $\gamma_N=(N!)^4/((2N+1)((2N)!)^2)$.
+Every Gauss node is bracketed by dyadic rationals of denominator $2^{200}$ with strictly opposite Legendre-polynomial signs. These $N$ disjoint brackets certify all the nodes by the degree bound. Their weights are enclosed using $2/((1-t^2)P_N'(t)^2)$, where $P_N$ is the Legendre polynomial on $[-1,1]$. Ordinary high-precision Newton iteration proposes brackets only; the acceptance tests and all subsequent arithmetic are interval operations.
+
+For real $x\ge2$, summing the theta terms gives
+\[
+ 0<\Phi(x)\le4\pi^2 e^{9x-\pi e^{4x}}\le40e^{-1000x}.
+\]
+For the first inequality, bound each term by $2\pi^2m^4e^{9x-\pi m^2e^{4x}}$ and use a geometric ratio bound on successive terms. The second follows at $x=2$ and by differentiation of the exponents. The contribution from $x\ge2$ in either of the computations below, including up to two logarithmic factors for the real computation, is less than $10^{-100}$.
+
+\paragraph{Direct nonreal zero certificate.}
+The disk $|z-c|\le1/8$ is contained in $-9<\Re z<-7$, $2<\Im z<4$; in particular, it contains no pole of $M$. The outer integrand in \eqref{eq:csordas-mellin-continuation} has modulus below $10^{48}$ on the complex $x$-disks, by $|x^{2z-1}|\le64^{19}e^{4\pi}$ and the theta bound above. The difference between the exact analytic function $M$ and its approximation (the first 41 terms of the small-$x$ series and the finite Gauss rule) has uniform modulus at most
+\[
+ E_c=\frac{2\cdot10^5\,8^{82}h^{64}}{64(1-1/16)}+4\cdot10^{48}\gamma_N+10^{-100}.
+\]
+The approximation here uses the exact full $a_k$ and exact full theta function at the Gauss nodes; the interval evaluation encloses these values using the twenty-term estimates. The first term bounds the small-$x$ remainder by integrating $x^{63}$.
+Cauchy's estimate bounds the difference of the $j$-th Taylor coefficients of the exact and approximate functions at $c$ by $E_c 8^j$.
+
+Also $|M|<10^{40}$ on $|z-c|\le1/8$: the small-$x$ series is bounded by $10^5h^{-18}/(1-1/16)$ since $|z+k|>2$; the integral over $[h,2]$ is bounded by $4\cdot10^4h^{-19}$, and the remaining tail is negligible. Thus the remainder of the Taylor series of $M(c+v)$ beyond degree 12 on $|v|=r=10^{-6}$ is at most
+\[
+ T=10^{40}\frac{(8r)^{13}}{1-8r}.
+\]
+Write $m_j=M^{(j)}(c)/j!$. By interval evaluation of the continuation and the Cauchy errors just derived, the verifier proves $|m_1|r>0$ and
+\[
+ \frac{|m_0|+\sum_{j=2}^{12}|m_j|r^j+T}{|m_1|r}<\frac1{100}.
+\]
+The executed enclosure is contained in $(0,0.000003092)$.
+Hence on the boundary of the small disk the difference between $M(c+v)$ and $m_1v$ has modulus strictly less than $|m_1v|$. Rouch\'e's theorem proves that $M$ has exactly one zero there, counted with multiplicity. Its conjugate is another zero, since $M$ is real under conjugation. This proves the negative answer directly, without any zero-location or growth conjecture.
+
+\paragraph{Independent real-axis obstruction.}
+At $z_*=-17/2$ the three outer integrands for $M^{(j)}$, $j=0,1,2$, are $2x^{-18}(2\log x)^j\Phi(x)$. On the quadrature disks they have modulus less than $10^{42}$, since $|2\log x|<12$ and $|x|\ge1/64$. For the omitted small-$x$ series, $|2\log x|^j\le4(\log x)^2$ on $[0,h]$. Integrating the Taylor-tail bound gives a common absolute error
+\[
+ E_* =\frac{8\cdot10^5\,8^{82}h^{65}}{1-1/16}
+ \left(\frac{(\log h)^2}{65}-\frac{2\log h}{65^2}+\frac2{65^3}\right)
+ +2\cdot10^{42}\gamma_N+10^{-100}.
+\]
+The finite approximation is differentiated term by term, with all node, weight and theta values enclosed. In particular the verifier proves the following coarse rational enclosures (with errors included):
+\[
+\begin{array}{rcl}
+937139122.63303&<&M(z_*)<937139122.63304,\\
+-1942031788.22434&<&M'(z_*)<-1942031788.22433,\\
+13296980006.03237&<&M''(z_*)<13296980006.03238.
+\end{array}
+\]
+By the trigamma recurrence, $\psi_1(z_*)=\pi^2/2+\sum_{j=0}^8(z_*+j)^{-2}$. Evaluating with the full interval enclosures yields
+\[
+ 0.135<\frac{M''(z_*)}{M(z_*)}-\left(\frac{M'(z_*)}{M(z_*)}\right)^2-\psi_1(z_*)<0.137.
+\]
+This is the asserted logarithmic curvature of $P$. For completeness, $P$ is entire because reciprocal gamma cancels the possible simple poles of $M$. It has order at most one: on $|z|=N+1/2$ every $|z+k|\ge1/2$, the small-variable part of \eqref{eq:csordas-mellin-continuation} is bounded by $e^{O(N)}$, the outer integral by $e^{O(N\log N)}$ (using the faster-than-exponential decay in the original variable $t=x^2$), and $1/\Gamma(z)$ by $e^{O(N\log N)}$. Maximum modulus gives this order bound at all radii. If all $P$-zeros were real, Hadamard factorization of genus at most one would imply $(\log|P|)''(x)=-\sum_\rho(x-\rho)^{-2}\le0$ away from its real zeros. The certified positive curvature thus gives a second refutation of real-rootedness. Nonreal zeros of $P$ are also nonreal zeros of $M$.
+\end{proof}
+
+The certified pair is not isolated. The following argument uses no computation and shows that the answer is negative in a much stronger sense.
+
+\begin{theorem}[Infinitely many nonreal zeros]
+\label{thm:csordas-mellin-infinite}
+For every $0\le\vartheta<\pi/4$, infinitely many zeros of $P=M/\Gamma$ lie outside the cone $\{z\ne0:|\arg(-z)|\le\vartheta\}$. In particular, $M$ has infinitely many nonreal zeros.
+\end{theorem}
+
+\begin{proof}
+Write $f(t)=\Phi(\sqrt t)=\sum_{k\ge0}a_kt^k$ near $t=0$, with the $a_k$ of \eqref{eq:csordas-mellin-continuation}.
+
+\paragraph{The Taylor radius of $f$ is exactly $\pi^2/64$.}
+It is at least $\pi^2/64$ because $\Phi$ is even and analytic on $|\Im x|<\pi/8$. For the reverse inequality, let $\Theta(u)=\sum_{m\in\mathbb Z}e^{-\pi m^2u}$ for $\Re u>0$ and $F(x)=e^x\Theta(e^{4x})$. For $a=\pi m^2e^{4x}$ one has $(\partial_x^2-1)e^{x-a}=8a(2a-3)e^{x-a}$, so termwise differentiation gives $\Phi=(F''-F)/16$. Along the path $x(\eta)=\tfrac14\log(i+\eta)$, $\eta\downarrow0$, which stays in the strip and tends to $i\pi/8$, Poisson summation gives
+\[
+ \Theta(i+\eta)=\sum_{m\in\mathbb Z}(-1)^me^{-\pi m^2\eta}
+ =\eta^{-1/2}\sum_{k\in\mathbb Z}e^{-\pi(k+1/2)^2/\eta},
+\]
+which, together with each of its $\eta$-derivatives, is $O(\eta^A)$ for every $A>0$. Since $d/dx=4(i+\eta)\,d/d\eta$ along the path, also $\Phi(x(\eta))=O(\eta^A)$ for every $A$. If $\Phi$ were analytic at $i\pi/8$, then $\eta\mapsto\Phi(x(\eta))$ would be analytic at $\eta=0$ with every Taylor coefficient zero, forcing $\Phi\equiv0$. So $i\pi/8$ is a singular point of $\Phi$. A Taylor radius of $f$ larger than $\pi^2/64$ would make $f(x^2)$ an analytic continuation of $\Phi$ across it. Hence $\limsup_k|a_k|^{1/k}=64/\pi^2>0$.
+
+\paragraph{$P$ has more than $O(R)$ zeros.}
+By the growth bound in the proof of Theorem~\ref{thm:csordas-mellin-nonreal-zeros}, $\log\max_{|z|=R}|P(z)|=O(R\log R)$. So $P$ has order at most one, and Hadamard's theorem gives $P(z)=P(0)e^{\beta z}\prod_\rho(1-z/\rho)e^{z/\rho}$ with $\beta$ real and $\sum_\rho|\rho|^{-2}<\infty$; here $P(0)=a_0=\Phi(0)>0$. Multiplying by the same product at $-z$ cancels every exponential factor:
+\[
+ P(z)P(-z)=P(0)^2\prod_\rho\bigl(1-z^2/\rho^2\bigr).
+\]
+Let $N(R)$ count the zeros of $P$ in $|z|\le R$. If $N(R)=O(R)$, partial summation gives
+\[
+ \log|P(R)P(-R)|\le 2\log P(0)+2R^2\int_0^\infty\frac{N(t)\,dt}{t(t^2+R^2)}=O(R).
+\]
+At a positive integer $n$, the residue $a_n$ of $M$ at $-n$ gives $P(-n)=(-1)^nn!\,a_n$, and $P(n)=M(n)/(n-1)!$, so $|P(n)P(-n)|=n\,M(n)\,|a_n|$. Since $M(n)\ge\int_T^{T+1}t^{n-1}f(t)\,dt$ with $f>0$, $\liminf_nM(n)^{1/n}\ge T$ for every $T$, so $M(n)^{1/n}\to\infty$. The bound $O(n)$ would then force $|a_n|^{1/n}\to0$, contradicting the Taylor radius. Hence $N(R)$ is not $O(R)$.
+
+\paragraph{The cone.}
+For real $x>0$ we have $P(x)>0$, and differentiating the logarithm of the Hadamard product twice,
+\[
+ \sum_\rho\frac1{(x-\rho)^2}=-(\log P)''(x)=\psi_1(x)-(\log M)''(x)\le\psi_1(x)=O(1/x),
+\]
+because $(\log M)''(x)$ is the variance of $\log t$ under the probability density proportional to $t^{x-1}f(t)$. If $|\arg(-\rho)|\le\vartheta$, then $|\arg(x-\rho)|\le\vartheta$, so $\Re(x-\rho)^{-2}\ge\cos(2\vartheta)/(x+|\rho|)^2$, which is at least $\cos(2\vartheta)/(4x^2)$ when $|\rho|\le x$. If all but finitely many zeros lay in the cone, the others would contribute $O(x^{-2})$, and the number of zeros of modulus at most $x$ would be $O(x)$, which was just excluded. Finally, every real zero of $P$ is negative, since $P>0$ on $[0,\infty)$, and so lies in the cone. The zeros outside it are therefore nonreal, and since $1/\Gamma$ has only real zeros, they are nonreal zeros of $M$.
+\end{proof}
+
+\begin{remark}[Scope]
+This refutes the proposed Mellin zero-location property, not the Riemann hypothesis: P\'olya's sufficient condition is not necessary. Theorem~\ref{thm:csordas-mellin-infinite} gives infinitely many nonreal zeros but no asymptotic count of them, and locates only the pair of Theorem~\ref{thm:csordas-mellin-nonreal-zeros}. No claim is made about the multiplier property of the full transform.
+\end{remark}
+\end{cxrefutation}

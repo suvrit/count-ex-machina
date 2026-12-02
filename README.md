@@ -6,8 +6,8 @@
 
 [![verify](https://github.com/suvrit/count-ex-machina/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/suvrit/count-ex-machina/actions/workflows/verify.yml)
 <!-- BEGIN COUNT BADGES -->
-[![counterexamples](https://img.shields.io/badge/counterexamples-12%20refuted%2C%209%20additional-0b7285)](#the-cases)
-[![certificates](https://img.shields.io/badge/certificates-17%20exact%2C%204%20interval-0b7285)](#the-cases)
+[![counterexamples](https://img.shields.io/badge/counterexamples-13%20refuted%2C%209%20additional-0b7285)](#the-cases)
+[![certificates](https://img.shields.io/badge/certificates-17%20exact%2C%205%20interval-0b7285)](#the-cases)
 <!-- END COUNT BADGES -->
 [![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)](requirements.txt)
 [![code: Apache 2.0](https://img.shields.io/badge/code-Apache%202.0-4c566a)](LICENSE)
@@ -223,11 +223,12 @@ an immutable `uid` in `registry.json`; that is a database key, not a citation.
 | 10 | [quantum-coupon-collector](counterexamples/quantum-coupon-collector/) | refuted | [S. Sra, MathOverflow question 263833](https://mathoverflow.net/questions/263833/quantum-coupon-collection-positivity-of-an-alternating-sum-of-matrices) | exact | GPT Pro (2026-02-16) |
 | 11 | [odonnell-matrix-conjecture](counterexamples/odonnell-matrix-conjecture/) | refuted | [R. O'Donnell, answering a question of Nengkun Yu on MathOverflow, reports that he and J. Wright had been considering the problem in connection with quantum tomography, and closes by conjecturing the unit-trace case. The same conjecture was put to S. Sra by O'Donnell in personal communication.](https://mathoverflow.net/a/212759) | exact | GPT-5.6 Pro (2026-08) |
 | 12 | [lyons-dpp-entropy-concavity](counterexamples/lyons-dpp-entropy-concavity/) | refuted | [R. Lyons, Conjecture 2.6, eq. (2.14); first posed as Conjecture 9.2](https://rdlyons.pages.iu.edu/pdf/icm-pub.pdf) | computer-assisted | GPT Astra (Pro) (2026-10-30) |
-| 13 | [courtade-volume-conjecture](counterexamples/courtade-volume-conjecture/) | refuted by explicit construction | [Courtade's volume conjecture for Minkowski sums is false — Section IV closing question](https://people.eecs.berkeley.edu/~courtade/pdfs/ConcavityEntropy_ISIT2017.pdf) | exact | Suvrit Sra, by hand (2022-05) |
-| 14 | [dpp-feasible-step](counterexamples/dpp-feasible-step/) | refuted by explicit construction | [Feasible Picard steps for DPP likelihood — the unnumbered claim in §2](https://proceedings.mlr.press/v37/mariet15.pdf) | exact | GPT-5.6 (2026-08) |
-| 15–16 | [lorentzian-jensen](counterexamples/lorentzian-jensen/) | refuted by explicit construction | Log-volume midpoint gap and its Lorentzian generalization — the geometric specialization, as posed, the proposed master theorem, as posed | exact | GPT-5.6 Pro (2026-07-31) |
-| 17–20 | [sdd-nystrom-diminishing-returns](counterexamples/sdd-nystrom-diminishing-returns/), [osi-sketch-and-solve](counterexamples/osi-sketch-and-solve/), [hamiltonian-nepv-identity](counterexamples/hamiltonian-nepv-identity/), [qrcp-orthonormal-greedy](counterexamples/qrcp-orthonormal-greedy/) | refuted by explicit construction | [Simons workshop open questions — Problem 4.6(b), Problem 5.1, the identity after eq. (20) in §6.2, Problem 4.3](https://arxiv.org/html/2602.05394v2) | exact | OpenAI Codex (2026-08) |
-| 21 | [hermitian-exponential-determinant](counterexamples/hermitian-exponential-determinant/) | refuted by explicit construction | A determinant inequality for sums of Hermitian exponentials — Conjecture 4.6 | computer-assisted | GPT Astra (Pro) (2026-10-30) |
+| 13 | [csordas-mellin-nonreal-zeros](counterexamples/csordas-mellin-nonreal-zeros/) | refuted | [G. Csordas, Problem 4 on p. 49, following (4.8)](https://web.math.pmf.unizg.hr/glasnik/33.1/33105.pdf#page=13) | computer-assisted | Astra 6.2 (2026-12) |
+| 14 | [courtade-volume-conjecture](counterexamples/courtade-volume-conjecture/) | refuted by explicit construction | [Courtade's volume conjecture for Minkowski sums is false — Section IV closing question](https://people.eecs.berkeley.edu/~courtade/pdfs/ConcavityEntropy_ISIT2017.pdf) | exact | Suvrit Sra, by hand (2022-05) |
+| 15 | [dpp-feasible-step](counterexamples/dpp-feasible-step/) | refuted by explicit construction | [Feasible Picard steps for DPP likelihood — the unnumbered claim in §2](https://proceedings.mlr.press/v37/mariet15.pdf) | exact | GPT-5.6 (2026-08) |
+| 16–17 | [lorentzian-jensen](counterexamples/lorentzian-jensen/) | refuted by explicit construction | Log-volume midpoint gap and its Lorentzian generalization — the geometric specialization, as posed, the proposed master theorem, as posed | exact | GPT-5.6 Pro (2026-07-31) |
+| 18–21 | [sdd-nystrom-diminishing-returns](counterexamples/sdd-nystrom-diminishing-returns/), [osi-sketch-and-solve](counterexamples/osi-sketch-and-solve/), [hamiltonian-nepv-identity](counterexamples/hamiltonian-nepv-identity/), [qrcp-orthonormal-greedy](counterexamples/qrcp-orthonormal-greedy/) | refuted by explicit construction | [Simons workshop open questions — Problem 4.6(b), Problem 5.1, the identity after eq. (20) in §6.2, Problem 4.3](https://arxiv.org/html/2602.05394v2) | exact | OpenAI Codex (2026-08) |
+| 22 | [hermitian-exponential-determinant](counterexamples/hermitian-exponential-determinant/) | refuted by explicit construction | A determinant inequality for sums of Hermitian exponentials — Conjecture 4.6 | computer-assisted | GPT Astra (Pro) (2026-10-30) |
 <!-- END CASE TABLE -->
 
 Withheld cases are documented but excluded from the paper's admitted ledger;

@@ -1,0 +1,39 @@
+{
+  "id": "csordas-mellin-nonreal-zeros",
+  "title": "Nonreal zeros of the Mellin transform of the Riemann kernel",
+  "status": "refuted",
+  "prose": "case.tex",
+  "bib_keys": [
+    "Csordas1998Convexity"
+  ],
+  "results": [
+    {
+      "id": "csordas-mellin-nonreal-zeros",
+      "uid": "5E67YJNZ",
+      "class": "external formal problem",
+      "certificate_level": "computer-assisted",
+      "theorem_label": "thm:csordas-mellin-nonreal-zeros",
+      "provenance": {
+        "url": "https://web.math.pmf.unizg.hr/glasnik/33.1/33105.pdf#page=13",
+        "retrieved": "2026-12-01",
+        "fidelity": "verbatim"
+      }
+    }
+  ],
+  "verify": {
+    "python": "verify.py",
+    "sage": [
+      "verify_csordas_mellin.sage"
+    ],
+    "requires": [
+      "mpmath"
+    ]
+  },
+  "artifacts": [
+    {
+      "file": "artifacts/certificate.json",
+      "description": "Interval enclosures of the Rouche ratio on the zero disk, of M, M' and M'' at -17/2, and of the logarithmic curvature of M/Gamma there; the disk center and radius; the uniform error bounds used."
+    }
+  ],
+  "order": 18
+}
